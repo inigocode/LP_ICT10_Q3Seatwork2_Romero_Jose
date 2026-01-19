@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intramurals Team Checker</title>
+
+<link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+<style>
+body { font-family: sans-serif; background: #111; color: #eee; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.card { background:#222; padding:20px; border-radius:10px; width:360px; }
+select, button { width:100%; padding:10px; margin-top:10px; border-radius:6px; border:none; background:#333; color:#fff; }
+button:hover { background:#fff; color:#000; }
+.button-group { display:flex; gap:10px; margin-top:10px; }
+.button-group label { flex:1; text-align:center; background:#333; padding:10px; border-radius:6px; cursor:pointer; }
+.button-group input { display:none; }
+.button-group input:checked + span { background:#fff; color:#000; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Seatwork 2 – Third Quarter</h2>
+
+<!-- Online Registration -->
+<label>Are you registered online?</label>
+<div class="radio-group">
+    <input type="radio" name="registered" value="yes"> Yes
+    <input type="radio" name="registered" value="no"> No
+</div>
+
+<!-- Medical Clearance -->
+<label>Do you have a medical clearance?</label>
+<div class="radio-group">
+    <input type="radio" name="medical" value="yes"> Yes
+    <input type="radio" name="medical" value="no"> No
+</div>
+
+<!-- Grade -->
+<label>Grade Level</label>
+<select id="grade">
+    <option value="">Select Grade</option>
+    <option value="7">Grade 7</option>
+    <option value="8">Grade 8</option>
+    <option value="9">Grade 9</option>
+    <option value="10">Grade 10</option>
+</select>
+
+<!-- Section -->
+<label>Section</label>
+<select id="section">
+    <option value="">Select Section</option>
+    <option value="Sapphire">Sapphire</option>
+    <option value="Ruby">Ruby</option>
+    <option value="Emerald">Emerald</option>
+    <option value="Topaz">Topaz</option>
+</select>
+
+<button py-click="check_eligibility">Submit</button>
+<p id="result"></p>
+
+<py-script src="main.py"></py-script>
+
+
+</div>
+</body>
+</html>
+
+
